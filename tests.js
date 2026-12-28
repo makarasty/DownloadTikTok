@@ -1,4 +1,5 @@
-// Offline checks on answers saved from tikwm.com on 2026-12-28 (link signatures removed). Live checks: `npm run test:live`.
+// Offline checks on tikwm.com answers saved on 2026-12-28, with made-up names, ids, texts and links.
+// Live checks: `npm run test:live`.
 const assert = require('node:assert/strict');
 const { test, afterEach } = require('node:test');
 
@@ -97,7 +98,7 @@ test('a placeholder from the CDN is asked for again, then dropped', async () => 
 test('a photo post gives images and music, no video', async () => {
 	stubFetch([fixtures.photo], (url) => new Response('x', {
 		status: 206,
-		headers: { 'content-range': 'bytes 0-0/2048', 'content-type': url.includes('photomode') ? 'image/jpeg' : 'audio/mp4' },
+		headers: { 'content-range': 'bytes 0-0/2048', 'content-type': url.includes('/photo-') ? 'image/jpeg' : 'audio/mp4' },
 	}));
 	const { medias, duration } = await dt.downloadTiktok('link');
 	assert.equal(duration, '00:00');
@@ -117,9 +118,9 @@ test('failures reject and keep their cause', async () => {
 		{ code: 0, msg: 'success', data: { duration: 0 } },
 	]);
 	await assert.rejects(dt.downloadTiktok('link'), /^Error: An error occurred: tikwm\.com: Url parsing is failed/);
-	await assert.rejects(dt.downloadTiktok('link'), /HTTP 503/);
+	await assert.rejects(dt.downloadTiktok('link'), /tikwm\.com: HTTP 503/);
 	await assert.rejects(dt.downloadTiktok('link'), (/** @type {Error} */ error) => error.cause instanceof SyntaxError);
-	await assert.rejects(dt.downloadTiktok('link'), (/** @type {Error} */ error) => error.cause === network);
+	await assert.rejects(dt.downloadTiktok('link'), (/** @type {Error} */ error) => error.cause === network && /tikwm\.com: fetch failed/.test(error.message));
 	await assert.rejects(dt.downloadTiktok('link'), /no working media/);
 });
 

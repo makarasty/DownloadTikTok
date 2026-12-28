@@ -9,7 +9,7 @@
 - `downloadTiktok` returns media again. The links now come from tikwm.com and point straight to TikTok's CDN.
 - A failed request rejects. Before, an error answer came back as if it were a result, and the code broke later on `result.medias`.
 - `getBufferFromURL` rejects on an HTTP error. Before, it returned the error page as the file.
-- Errors keep the original one in `error.cause`.
+- An error of `downloadTiktok` names the service that failed, and every error keeps the original one in `error.cause`.
 - The README called the package `downloadTiktok`; the right name is `downloadtiktok`.
 
 ### Added

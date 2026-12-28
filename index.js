@@ -28,14 +28,14 @@ async function askTikwm(url) {
 			body: new URLSearchParams({ url, hd: '1' }),
 			signal: AbortSignal.timeout(30_000),
 		});
-		if (!response.ok) throw new Error(`tikwm.com answered HTTP ${response.status}`);
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
 		const answer = await response.json();
 		if (answer.code === 0) return answer.data;
 
 		// Another process behind the same IP address can still take our second.
 		if (attempt < 3 && /limit/i.test(answer.msg)) continue;
-		throw new Error(`tikwm.com: ${answer.msg}`);
+		throw new Error(answer.msg);
 	}
 }
 
@@ -140,7 +140,7 @@ async function findWorkingMedias(url) {
 async function downloadTiktok(url) {
 	try {
 		const { data, medias } = await findWorkingMedias(url);
-		if (!medias.length) throw new Error('tikwm.com returned no working media for this link');
+		if (!medias.length) throw new Error('no working media for this link');
 
 		const minutes = String(Math.floor(data.duration / 60)).padStart(2, '0');
 		const seconds = String(data.duration % 60).padStart(2, '0');
@@ -155,7 +155,7 @@ async function downloadTiktok(url) {
 			sid: null,
 		};
 	} catch (error) {
-		throw wrapError(error);
+		throw wrapError(error, 'tikwm.com: ');
 	}
 }
 
@@ -170,9 +170,12 @@ async function getBufferFromURL(url) {
 	}
 }
 
-/** @param {unknown} error */
-function wrapError(error) {
-	return new Error(`An error occurred: ${error instanceof Error ? error.message : error}`, { cause: error });
+/**
+ * @param {unknown} error
+ * @param {string} [source]
+ */
+function wrapError(error, source = '') {
+	return new Error(`An error occurred: ${source}${error instanceof Error ? error.message : error}`, { cause: error });
 }
 
 /** @type {typeof import('./index').getBestMediaWithinLimit} */
