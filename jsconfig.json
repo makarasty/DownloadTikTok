@@ -1,10 +1,16 @@
 {
 	"compilerOptions": {
-		"strict": false,
-		"allowJs": true,
 		"checkJs": true,
-		"baseUrl": ".",
-		"module": "commonjs",
+		"strict": true,
+		"noEmit": true,
+		"target": "es2022",
+		"module": "nodenext",
+		"resolveJsonModule": true,
+		"types": [
+			"node"
+		]
 	},
-	"exclude": ["node_modules"]
+	"exclude": [
+		"node_modules"
+	]
 }

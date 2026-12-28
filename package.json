@@ -1,10 +1,20 @@
 {
 	"name": "downloadtiktok",
-	"version": "3.0.0",
-	"description": "Nodejs library that can download videos from TikTok without watermark, using the site https://snapdouyin.app/",
+	"version": "3.1.0",
+	"description": "Download TikTok videos without watermark, photo posts and audio. No dependencies.",
 	"main": "index.js",
+	"types": "index.d.ts",
+	"files": [
+		"index.js",
+		"index.d.ts"
+	],
 	"scripts": {
-		"test": "node example.js"
+		"test": "node tests.js",
+		"test:live": "node tests.live.js",
+		"types": "tsc -p jsconfig.json"
+	},
+	"engines": {
+		"node": ">=18"
 	},
 	"repository": {
 		"type": "git",
@@ -12,16 +22,15 @@
 	},
 	"keywords": [
 		"tiktok",
-		"tiktokdown",
+		"tiktok-downloader",
 		"downloadtiktok",
-		"downloadfromtiktok",
-		"videoscraper",
-		"tiktokscraper",
-		"scrapfromtiktok",
-		"scraper",
-		"tiktokvideo",
-		"tiktokmusic",
-		"tiktokaudio"
+		"no-watermark",
+		"tiktok-video",
+		"tiktok-photo",
+		"tiktok-slideshow",
+		"tiktok-audio",
+		"tikwm",
+		"downloader"
 	],
 	"author": "makarasty",
 	"license": "MIT",
@@ -29,7 +38,8 @@
 		"url": "https://github.com/makarasty/DownloadTikTok/issues"
 	},
 	"homepage": "https://github.com/makarasty/DownloadTikTok#readme",
-	"dependencies": {
-		"undici": "^6.10.1"
+	"devDependencies": {
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2"
 	}
 }

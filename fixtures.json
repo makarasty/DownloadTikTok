@@ -1,0 +1,122 @@
+{
+	"video": {
+		"code": 0,
+		"msg": "success",
+		"processed_time": 2.7193,
+		"data": {
+			"id": "7106594312292453675",
+			"region": "US",
+			"title": "how many frogs did you find? 🐸 check out tiktok’s #Minecraft community today! @Gorillo",
+			"content_desc": [],
+			"cover": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/beee36ba02ef449397b2d128bc32dd9d_1654632931~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg",
+			"ai_dynamic_cover": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/07edb7fb43d0469da286ffa8e6a10cf3_1654632930~tplv-tiktokx-origin.image",
+			"origin_cover": "https://p16-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/bc4fdc1d910a483489b02822d6b9c2b9_1654632930~tplv-tiktokx-shrink-aq:360:360:q75.webp",
+			"duration": 24,
+			"play": "https://v16m.tiktokcdn-us.com/56ed4e831679459cdd95717da543f2f9/6b32a980/video/tos/useast5/tos-useast5-ve-0068c003-tx/290d9614206e4076b11579a437577a48/",
+			"wmplay": "https://v16m.tiktokcdn-us.com/287fe7eba30113acdfd72f982235ae13/6b32a980/video/tos/useast5/tos-useast5-pve-0068-tx/ba0aec3465404e68a34b59f36151646a/",
+			"hdplay": "https://v16-notes.tiktokcdn-us.com/9c9ec09312e923abfc4eaa66109c242f/6b32a981/video/tos/useast5/tos-useast5-ve-0068c001-tx/a553c48afebb4d07ba4137533153bc73/",
+			"size": 3288875,
+			"wm_size": 3308379,
+			"hd_size": 3360445,
+			"music": "https://v16-ies-music.tiktokcdn-us.com/8e58955b672e872283521084d70f5374/6b3b8fb8/video/tos/useast5/tos-useast5-v-27dcd7-tx/400ba31d967e4a48b0378f52036accc7/",
+			"music_info": {
+				"id": "7106594280055130923",
+				"title": "original sound - tiktok",
+				"play": "https://v16-ies-music.tiktokcdn-us.com/8e58955b672e872283521084d70f5374/6b3b8fb8/video/tos/useast5/tos-useast5-v-27dcd7-tx/400ba31d967e4a48b0378f52036accc7/",
+				"cover": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-avt-0068-tx/ba67b11de451691939223e9d978e613a~tplv-tiktokx-cropcenter-q:1080:1080:q70.jpeg",
+				"author": "TikTok",
+				"original": true,
+				"duration": 24,
+				"album": "",
+				"create_time": 1654632935
+			},
+			"play_count": 609139,
+			"digg_count": 99590,
+			"comment_count": 1269,
+			"share_count": 4291,
+			"download_count": 130,
+			"collect_count": 59595,
+			"create_time": 1654632929,
+			"is_ad": false,
+			"commercial_video_info": "",
+			"item_comment_settings": 0,
+			"mentioned_users": "6821528796420703237",
+			"author": {
+				"id": "107955",
+				"unique_id": "tiktok",
+				"nickname": "TikTok",
+				"avatar": "https://p16-common-sign.tiktokcdn-us.com/tos-useast5-avt-0068-tx/ba67b11de451691939223e9d978e613a~tplv-tiktokx-cropcenter-q:300:300:q70.jpeg"
+			},
+			"is_nff_or_nr": false
+		}
+	},
+	"photo": {
+		"code": 0,
+		"msg": "success",
+		"processed_time": 2.4731,
+		"data": {
+			"id": "7475761007382629634",
+			"region": "GB",
+			"title": "Knight cam #Burberry",
+			"content_desc": [],
+			"cover": "https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/151bc9ba1c234de1895a51e3dbe4f58c~tplv-photomode-image-cover:640:0:q70.webp",
+			"ai_dynamic_cover": "https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/151bc9ba1c234de1895a51e3dbe4f58c~tplv-photomode-image-cover:640:0:q70.webp",
+			"origin_cover": "https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/151bc9ba1c234de1895a51e3dbe4f58c~tplv-photomode-image-cover:640:0:q70.webp",
+			"duration": 0,
+			"play": "https://v16-ies-music.tiktokcdn-us.com/cc2b721c38942ee0c9fd64e0f07d44bf/6b3b90ab/video/tos/alisg/tos-alisg-ve-2774/ogPC6Bf0owMHV4s0WEwwIDiiyLg4u0jPBoAdA8/",
+			"wmplay": "https://v16-ies-music.tiktokcdn-us.com/cc2b721c38942ee0c9fd64e0f07d44bf/6b3b90ab/video/tos/alisg/tos-alisg-ve-2774/ogPC6Bf0owMHV4s0WEwwIDiiyLg4u0jPBoAdA8/",
+			"hdplay": "https://v16-ies-music.tiktokcdn-us.com/cc2b721c38942ee0c9fd64e0f07d44bf/6b3b90ab/video/tos/alisg/tos-alisg-ve-2774/ogPC6Bf0owMHV4s0WEwwIDiiyLg4u0jPBoAdA8/",
+			"size": 0,
+			"wm_size": 0,
+			"hd_size": 0,
+			"music": "https://v16-ies-music.tiktokcdn-us.com/cc2b721c38942ee0c9fd64e0f07d44bf/6b3b90ab/video/tos/alisg/tos-alisg-ve-2774/ogPC6Bf0owMHV4s0WEwwIDiiyLg4u0jPBoAdA8/",
+			"music_info": {
+				"id": "6728875465311799298",
+				"title": "Just Like U Said It Would B",
+				"play": "https://v16-ies-music.tiktokcdn-us.com/cc2b721c38942ee0c9fd64e0f07d44bf/6b3b90ab/video/tos/alisg/tos-alisg-ve-2774/ogPC6Bf0owMHV4s0WEwwIDiiyLg4u0jPBoAdA8/",
+				"cover": "https://p16-common.tiktokcdn-us.com/tos-alisg-v-2774/oA1cADqIAAFPB0FftgpZQQqoeGZPzCBHEIoBAV~tplv-tiktokx-cropcenter:720:720.jpeg",
+				"author": "Sinéad O'Connor",
+				"original": false,
+				"duration": 60,
+				"album": "The Lion and the Cobra",
+				"create_time": 1566688406
+			},
+			"play_count": 69306,
+			"digg_count": 15529,
+			"comment_count": 530,
+			"share_count": 477,
+			"download_count": 302,
+			"collect_count": 717,
+			"create_time": 1740586251,
+			"is_ad": true,
+			"commercial_video_info": "",
+			"item_comment_settings": 0,
+			"mentioned_users": "",
+			"author": {
+				"id": "6620357383804436486",
+				"unique_id": "burberry",
+				"nickname": "Burberry",
+				"avatar": "https://p19-common-sign.tiktokcdn-us.com/tos-maliva-avt-0068/2a317a9666d19ef2c2aabdadfb835676~tplv-tiktokx-cropcenter-q:300:300:q70.jpeg"
+			},
+			"is_nff_or_nr": false,
+			"images": [
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/151bc9ba1c234de1895a51e3dbe4f58c~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/09e658f71b68419c9ca70803c4434c8b~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/f7894f1d6ade417b8c272c9e8a439b15~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/e4d6cb8d6729435c9885ea2b030ea7b2~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/1e1cb2ea4c774fdda2bd237d40969712~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/b2dd552202824fecad9b850b7992e2f7~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/c352252906ef4a1da3c40841838cee72~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/29b4c9d4a9c24b62b71428cca2f053cf~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/e7b0c4331bd94b1fb12c3b5953c3fde1~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/899833fa072d45589686b3b97c37fe36~tplv-photomode-image.jpeg",
+				"https://p16-common-sign.tiktokcdn-us.com/tos-no1a-i-photomode-no/f7138bd032734da2ad7a3857a668181d~tplv-photomode-image.jpeg"
+			]
+		}
+	},
+	"missing": {
+		"code": -1,
+		"msg": "Url parsing is failed! Please check url.",
+		"processed_time": 9.5667
+	}
+}
