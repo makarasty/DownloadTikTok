@@ -92,7 +92,12 @@ That message is what you get for a deleted or private post and for a wrong link:
 - Not every post has every quality. TikTok's servers sometimes give a 20-byte dummy instead of the file; I ask again up to three times in total and then leave that file out of `medias`.
 - The links come from the free API of [tikwm.com](https://www.tikwm.com/), so that service sees every link you pass. It allows one request a second: parallel calls in one process wait for each other.
 - If tikwm.com goes down or changes, this library stops working until I update it. [Open an issue](https://github.com/makarasty/DownloadTikTok/issues) if you see that.
-- This project is not affiliated with TikTok. Respect the rights of the people whose videos you download.
+
+## Disclaimer
+
+This is an unofficial project. It is not affiliated with or endorsed by TikTok or tikwm.com, and it hosts no videos itself.
+
+You are responsible for how you use it: download only what you have the right to, and follow copyright law and TikTok's terms where you are. The software comes "as is", without warranty, and the author is not liable for its use, as the [license](LICENSE) says.
 
 ## Upgrading from 3.0.0
 
