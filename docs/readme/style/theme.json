@@ -1,0 +1,89 @@
+{
+	"about": "One TikTok link on the left, what comes out of it on the right: a video, photos, sound. Own drawings only, no TikTok logo or brand colours.",
+	"display": "Geist",
+	"body": "Geist",
+	"mono": "JetBrains Mono",
+	"fonts": [
+		{
+			"family": "Geist",
+			"file": "@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff",
+			"weight": 400
+		},
+		{
+			"family": "Geist",
+			"file": "@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff",
+			"weight": 500
+		},
+		{
+			"family": "Geist",
+			"file": "@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff",
+			"weight": 600
+		},
+		{
+			"family": "Geist",
+			"file": "@fontsource/geist-sans/files/geist-sans-latin-700-normal.woff",
+			"weight": 700
+		},
+		{
+			"family": "JetBrains Mono",
+			"file": "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff",
+			"weight": 400
+		},
+		{
+			"family": "JetBrains Mono",
+			"file": "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff",
+			"weight": 600
+		}
+	],
+	"contrast": [
+		[
+			"fg",
+			"bg"
+		],
+		[
+			"muted",
+			"bg"
+		],
+		[
+			"fg",
+			"surface"
+		],
+		[
+			"muted",
+			"surface"
+		],
+		[
+			"pink",
+			"surface"
+		],
+		[
+			"teal",
+			"surface"
+		]
+	],
+	"vars": {
+		"pad": "0px"
+	},
+	"light": {
+		"bg": "#ffffff",
+		"surface": "#f6f5fa",
+		"fg": "#1c1733",
+		"muted": "#625d78",
+		"line": "#dcd8e8",
+		"accent": "#15161b",
+		"onAccent": "#ffffff",
+		"pink": "#7a3fb0",
+		"teal": "#a8480f"
+	},
+	"dark": {
+		"bg": "#0d1117",
+		"surface": "#171b26",
+		"fg": "#f4f1fb",
+		"muted": "#a7a3b8",
+		"line": "#343a4b",
+		"accent": "#f1f3f5",
+		"onAccent": "#15161b",
+		"pink": "#c9a2f5",
+		"teal": "#ffb27a"
+	}
+}

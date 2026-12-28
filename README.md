@@ -1,4 +1,7 @@
-# downloadtiktok
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/makarasty/DownloadTikTok/main/docs/readme/hero.dark.svg">
+  <img alt="downloadtiktok: one TikTok link gives you the video, the photos and the sound" src="https://raw.githubusercontent.com/makarasty/DownloadTikTok/main/docs/readme/hero.light.svg" width="838">
+</picture>
 
 [![npm](https://img.shields.io/npm/v/downloadtiktok)](https://www.npmjs.com/package/downloadtiktok) [![downloads](https://img.shields.io/npm/dy/downloadtiktok)](https://www.npmjs.com/package/downloadtiktok) [![license](https://img.shields.io/npm/l/downloadtiktok)](LICENSE)
 

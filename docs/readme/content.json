@@ -1,0 +1,10 @@
+{
+	"name": "downloadtiktok",
+	"style": "style",
+	"cards": [
+		"hero",
+		"social"
+	],
+	"hero": {},
+	"social": {}
+}
