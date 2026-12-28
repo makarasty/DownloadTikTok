@@ -1,84 +1,107 @@
-# This library uses https://snapdouyin.app/ !
+# downloadtiktok
 
-**Nodejs** library that can download videos from **TikTok without watermark** and other formats
+Download TikTok videos without watermark, photo posts and audio from Node.js. One small file, no dependencies, types included.
 
-# Install
-- `npm i downloadtiktok`
-
-# OS Dependencies
-- Node.js
-
-# Lib Dependencies
-- undici
-
-# JSDoc
-```js
-/**
-* @typedef {Object} Media
-* @property {string} url - The URL of the media file
-* @property {string} quality - The quality of the media file (e.g., "hd", "sd", "watermark", "128kbps")
-* @property {string} extension - The file extension of the media file (e.g., "mp4", "mp3")
-* @property {number} size - The size of the media file in bytes
-* @property {string} formattedSize - The formatted size of the media file (e.g., "8.62 MB", "242.57 KB")
-* @property {boolean} videoAvailable - Whether the media file contains video
-* @property {boolean} audioAvailable - Whether the media file contains audio
-* @property {boolean} chunked - Whether the media file is chunked
-* @property {boolean} cached - Whether the media file is cached
-*/
-/**
-* @typedef {Object} TiktokVideo
-* @property {?string} error - The error message
-* @property {string} url - The URL of the video
-* @property {string} title - The title of the video
-* @property {string} thumbnail - The URL of the video thumbnail
-* @property {string} duration - The duration of the video (e.g., "00:15")
-* @property {string} source - The source of the video (e.g., "tiktok")
-* @property {Media[]} medias - An array of media files associated with the video
-* @property {?string} sid - The session ID associated with the video (can be null)
-*/
+```sh
+npm i downloadtiktok
 ```
 
-# Usage example
+Needs Node.js 18 or newer. Works with `require` and `import`. TypeScript projects also need `@types/node`.
+
+## Usage
+
 ```js
-const dt = require("downloadTiktok")
+const { writeFile } = require('node:fs/promises')
+const dt = require('downloadtiktok') // or: import dt from 'downloadtiktok'
 
-// Get the response from the server
-const result = await dt.downloadTiktok('https://vm.tiktok.com/ZGefRquMA/')
-// Print the result (the server response)
-console.log(result)
+async function main() {
+	const result = await dt.downloadTiktok('https://www.tiktok.com/@tiktok/video/7106594312292453675')
 
-// Get videos only
-const videos = dt.filterVideo(result.medias)
-// Print the videos
-console.log(videos);
+	const videos = dt.filterNoWatermark(dt.filterVideo(result.medias))
+	const best = dt.getBestMediaWithinLimit(videos, 50 * 1024 * 1024) // 50 MB
+	if (!best) return console.log('Nothing fits')
 
-// Get audios only
-const audios = dt.filterAudio(result.medias)
-// Print the audios
-console.log(audios);
+	await writeFile('video.mp4', await dt.getBufferFromURL(best.url))
+}
 
-// Get the videos without the watermark
-const noWatermark = dt.filterNoWatermark(result.medias)
-// Print the videos without watermark
-console.log(noWatermark);
-
-// Get the best video within a limited size
-const bestVideo = dt.getBestMediaWithinLimit(videos, 50 * 1024 * 1024)
-// Print the best video
-console.log(bestVideo);
-
-// Get the best audio within a limited size
-const bestAudio = dt.getBestMediaWithinLimit(audios, 50 * 1024 * 1024)
-// Print the best audio
-console.log(bestAudio);
-
-// Get the buffer from the video link
-const videoBuffer = await dt.getBufferFromURL(bestVideo.url)
-// Print the video buffer
-console.log(videoBuffer)
-
-// Get the buffer from the audio link
-const audioBuffer = await dt.getBufferFromURL(bestAudio.url)
-// Print the audio buffer
-console.log(audioBuffer)
+main().catch(console.error)
 ```
+
+Full links and short `vm.tiktok.com` / `vt.tiktok.com` links both work.
+
+### Photo posts
+
+A photo post has images and usually music, but no video:
+
+```js
+const images = result.medias.filter((media) => media.extension === 'jpg')
+```
+
+### Errors
+
+`downloadTiktok` and `getBufferFromURL` reject when something goes wrong. The original error is in `error.cause`.
+
+```js
+try {
+	const result = await dt.downloadTiktok(link)
+} catch (error) {
+	console.log(error.message) // An error occurred: tikwm.com: Url parsing is failed! Please check url.
+}
+```
+
+That message is what you get for a deleted or private post and for a wrong link: the service does not tell them apart.
+
+## API
+
+| Function | Returns |
+|---|---|
+| `downloadTiktok(url)` | `Promise<TiktokVideo>`: the post and its files |
+| `getBufferFromURL(url)` | `Promise<Buffer>`: the file |
+| `getBestMediaWithinLimit(medias, bytes)` | the biggest `Media` that fits, or `null`; a file of unknown size counts as fitting and comes last |
+| `filterNoWatermark(medias)` | everything except the watermarked video, so audio and images stay |
+| `filterVideo(medias)` | videos only |
+| `filterAudio(medias)` | audio only |
+
+### TiktokVideo
+
+| Field | Value |
+|---|---|
+| `url` | the link you passed in |
+| `title` | the caption |
+| `thumbnail` | link to the cover image |
+| `duration` | `"00:15"`, or `"00:00"` for a photo post |
+| `source` | `"tiktok"` |
+| `medias` | array of `Media`: hd, sd and watermark videos or the images, then audio |
+| `error`, `sid` | always `null`, kept for older code |
+
+### Media
+
+| Field | Value |
+|---|---|
+| `url` | direct link to the file; it expires, so download it soon |
+| `quality` | `"hd"`, `"sd"`, `"watermark"`, or `"128kbps"` for audio (a label, not a measured bitrate) |
+| `extension` | `"mp4"`, `"jpg"`, `"mp3"` or `"m4a"` |
+| `size` | bytes, `0` when unknown |
+| `formattedSize` | `"8.62 MB"` |
+| `videoAvailable`, `audioAvailable` | what the file contains; both `false` for an image |
+| `chunked`, `cached` | always `false`, kept for older code |
+
+## Good to know
+
+- `hd` is often H.265 (HEVC), which some players and chat apps do not show. In my checks `sd` was always H.264, so take it when the video has to play everywhere: `videos.find((media) => media.quality === 'sd')`.
+- Not every post has every quality. TikTok's servers sometimes give a 20-byte dummy instead of the file; I ask again up to three times in total and then leave that file out of `medias`.
+- The links come from the free API of [tikwm.com](https://www.tikwm.com/), so that service sees every link you pass. It allows one request a second: parallel calls in one process wait for each other.
+- If tikwm.com goes down or changes, this library stops working until I update it. [Open an issue](https://github.com/makarasty/DownloadTikTok/issues) if you see that.
+- This project is not affiliated with TikTok. Respect the rights of the people whose videos you download.
+
+## Upgrading from 3.0.0
+
+`npm i downloadtiktok@latest`. The six functions, their arguments and the result fields are the same, and Node.js 18 is still the minimum.
+
+One thing to check: failures now reject. `downloadTiktok` used to return an object without `medias`, and `getBufferFromURL` used to return the error page as a buffer. If your code looked at `result.error`, put the calls in `try/catch`.
+
+The full list is in the [changelog](https://github.com/makarasty/DownloadTikTok/blob/main/CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)
